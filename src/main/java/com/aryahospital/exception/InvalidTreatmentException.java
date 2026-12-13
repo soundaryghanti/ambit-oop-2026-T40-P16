@@ -1,16 +1,13 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.aryahospital.exception;
 
-/**
- *
+/** Reports an invalid patient stay or diagnostic test count.
  * @author acer
+ * @version 1.0
+ * @concept Custom checked exception: callers must handle invalid treatment input.
  */
 public class InvalidTreatmentException extends Exception {
-    public InvalidTreatmentException(String message) {
-        super(message);
-    }
-    
+    /** Creates an exception with a descriptive message.
+     * @param message explanation of the invalid treatment value
+     */
+    public InvalidTreatmentException(String message) { super(message); }
 }

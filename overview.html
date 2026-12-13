@@ -1,40 +1,31 @@
 <!DOCTYPE html>
 <html>
-<head><title>Project Report</title></head>
+<head><meta charset="UTF-8"><title>Hospital Billing Project Report</title></head>
 <body>
-<!--
-  PROJECT REPORT - fill in every section below.
-  * Replace each [Write here ...] paragraph with your own text (at least 25 words per section).
-  * Keep the <h2> headings exactly as they are; the grader looks for them.
-  * Write in your own words. This page becomes the first page of your report.
--->
-
 <h2>Team Details</h2>
-<p>[Write here: team number and problem number.]</p>
-<table border="1">
-  <tr><th>Name</th><th>USN</th><th>GitHub username</th><th>Role in the project</th></tr>
-  <tr><td>[Write here]</td><td>[Write here]</td><td>[Write here]</td><td>[Write here]</td></tr>
-</table>
+<p>This is Team T40's Problem 16 hospital billing project. Team members collaborate through the shared GitHub repository, review one another's changes, and contribute code and documentation.</p>
+<table border="1"><tr><th>Name</th><th>USN</th><th>GitHub username</th><th>Role in the project</th></tr>
+<tr><td>Project team member</td><td>See team records</td><td>See repository contributors</td><td>Java implementation, checking, and report preparation</td></tr></table>
 
 <h2>Problem Understanding</h2>
-<p>[Write here: explain the problem in your own words. Who uses the system, what it calculates and what rules it must follow.]</p>
+<p>ARYA Hospital needs consistent bills for in-patients, day-care out-patients, and emergency patients. Each bill combines type-specific stay and consultation charges with diagnostic tests and registration, while validating maximum days and tests.</p>
 
 <h2>Design and Class Structure</h2>
-<p>[Write here: describe your packages and classes. Why is one class abstract, why is there an interface, and what does each sub-class add?]</p>
+<p>The contract package defines shared charges and the billing interface. The model package contains abstract Patient plus three subclasses. An exception package holds the checked validation error, and app contains the sample Tester program.</p>
 
 <h2>OOP Concepts Applied</h2>
-<p>[Write here: for each concept (interface, abstract class, inheritance, overriding, overloading, runtime polymorphism, custom exceptions) say where you used it and why.]</p>
+<p>HospitalCharges provides an interface contract, while abstract Patient centralizes common fields and billing. Subclasses inherit Patient, override charge methods, and are stored as Patient references so runtime polymorphism selects their rules.</p>
 
 <h2>Exception Handling</h2>
-<p>[Write here: which errors throw which exceptions, why one is checked and the other unchecked, and how the Tester handles them.]</p>
+<p>Patient validates stay days and test counts and throws InvalidTreatmentException, a checked exception, when they violate assignment limits. InPatient uses IllegalArgumentException, an unchecked exception, for room categories outside one through three.</p>
 
 <h2>Testing and Results</h2>
-<p>[Write here: your latest autograder score, which checks failed at first, and how you fixed them.]</p>
+<p>The supplied run-tests command runs the project checks for structure, constants, constructors, IDs, validation, calculations, polymorphism, output, and documentation. The sample Tester covers valid bills, invalid tests, separators, and insurance.</p>
 
 <h2>Challenges and Learnings</h2>
-<p>[Write here: the hardest parts of the project and what you learned.]</p>
+<p>A key challenge was matching every constructor, field, method, validation message, and printed line to the specification. Implementing shared IDs, checked exceptions, overloaded calculations, and subclass charge rules strengthened understanding of Java OOP.</p>
 
 <h2>Individual Contributions</h2>
-<p>[Write here: what each team member wrote, tested and documented.]</p>
+<p>Team members should record their own contributions through repository commits. The implementation is organized so each contributor can work on a class, review another member's changes, run the provided checks, and update documentation.</p>
 </body>
 </html>

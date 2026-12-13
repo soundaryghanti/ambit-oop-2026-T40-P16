@@ -1,34 +1,41 @@
 package com.aryahospital.model;
 
-import com.aryahospital.exception.InvalidTreatmentException;
-
+/** A patient admitted to a room category.
+ * @author acer
+ * @version 1.0
+ * @concept Method overriding: supplies the inpatient stay and consultation charges.
+ */
 public class InPatient extends Patient {
-    private final int daysAdmitted;
-    private final double roomChargePerDay;
+    private final int roomCategory;
 
-    public InPatient(int patientId, String name, String treatment, double treatmentCost,
-                     int daysAdmitted, double roomChargePerDay)
-            throws InvalidTreatmentException {
-        super(patientId, name, treatment, treatmentCost);
-
-        if (daysAdmitted <= 0) {
-            throw new IllegalArgumentException("Days admitted must be at least 1.");
-        }
-        if (roomChargePerDay < 0) {
-            throw new IllegalArgumentException("Room charge cannot be negative.");
-        }
-
-        this.daysAdmitted = daysAdmitted;
-        this.roomChargePerDay = roomChargePerDay;
+    /** Creates an inpatient.
+     * @param patientName patient's full name
+     * @param days number of hospital days
+     * @param testsDone number of diagnostic tests
+     * @param roomCategory room category from 1 to 3
+     * @throws IllegalArgumentException if the room category is outside 1 through 3
+     */
+    public InPatient(String patientName, int days, int testsDone, int roomCategory) {
+        super(patientName, days, testsDone);
+        if (roomCategory < 1 || roomCategory > 3)
+            throw new IllegalArgumentException("Room category must be between 1 and 3");
+        this.roomCategory = roomCategory;
     }
 
-    @Override
-    public String getPatientType() {
-        return "Inpatient";
-    }
+    /** Returns the selected room category.
+     * @return the room category
+     */
+    public int getRoomCategory() { return roomCategory; }
 
-    @Override
-    public double calculateBill() {
-        return getTreatmentCost() + (daysAdmitted * roomChargePerDay);
+    /** Calculates the inpatient stay charge.
+     * @param days number of stay days
+     * @return charge in rupees
+     */
+    @Override public double calculateStayCharge(int days) {
+        return days * (1500.0 + 1000.0 * (roomCategory - 1));
     }
+    /** @return inpatient consultation fee */
+    @Override public double getConsultationFee() { return 800.0; }
+    /** @return the bill label */
+    @Override public String getPatientType() { return "In-patient"; }
 }
